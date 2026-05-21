@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бронювання заняття — Студія Рівновага</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Прихований регіон для screen reader анонсів -->
+  <div
+    id="live-region"
+    aria-live="polite"
+    aria-atomic="true"
+    class="visually-hidden">
+  </div>
+
+  <!-- ── Шапка ── -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="site-header__logo" aria-label="Студія Рівновага — повернутися на початок">
+        Студія Рівновага
+      </a>
+      <span class="site-header__tagline">Групові тренування · Йога · Пілатес · HIIT</span>
+    </div>
+  </header>
+
+  <!-- ── Головний контент ── -->
+  <main id="main" class="main">
+    <div class="card">
+
+      <!-- Прогрес-індикатор -->
+      <nav aria-label="Кроки оформлення" class="progress">
+        <ol class="progress__list">
+
+          <li class="progress__item progress__item--active" id="progress-step-1" aria-current="step">
+            <span class="progress__circle" aria-hidden="true">1</span>
+            <span class="progress__label">Вибір заняття</span>
+          </li>
+
+          <li class="progress__item" id="progress-step-2">
+            <span class="progress__circle" aria-hidden="true">2</span>
+            <span class="progress__label">Ваші дані</span>
+          </li>
+
+          <li class="progress__item" id="progress-step-3">
+            <span class="progress__circle" aria-hidden="true">3</span>
+            <span class="progress__label">Підтвердження</span>
+          </li>
+
+        </ol>
+      </nav>
+
+      <!-- ════════════════════════════════════
+           КРОК 1 — Вибір заняття
+      ════════════════════════════════════ -->
+      <section
+        id="step-1"
+        class="step step--active"
+        aria-labelledby="step-1-heading">
+
+        <h1 id="step-1-heading" class="step__heading">Оберіть заняття</h1>
+        <p class="step__subtitle">
+          Заняття з позначкою «Черга» — місця зайняті, але ви можете стати
+          в список очікування і отримати місце автоматично якщо хтось скасує запис.
+        </p>
+
+        <!-- Помилка: не обрано заняття -->
+        <div
+          id="slot-error"
+          class="field-error"
+          role="alert"
+          aria-live="assertive"
+          hidden>
+          Оберіть заняття зі списку.
+        </div>
+
+        <!-- Список занять як radiogroup -->
+        <fieldset class="slot-fieldset">
+          <legend class="visually-hidden">Список доступних занять</legend>
+
+          <!-- Слот 1 — є вільні місця -->
+          <div class="slot-card" id="slot-card-1">
+            <input
+              type="radio"
+              name="slot"
+              id="slot-1"
+              value="slot-1"
+              aria-describedby="slot-1-meta">
+            <label for="slot-1" class="slot-card__label">
+              <span class="slot-card__info">
+                <span class="slot-card__title">Ранкова йога</span>
+                <span class="slot-card__meta" id="slot-1-meta">
+                  Пн 16 черв · 08:00–09:00 · Інструктор: Олена Василенко
+                </span>
+              </span>
+              <span class="slot-card__badge slot-card__badge--available">2 місця</span>
+            </label>
+          </div>
+
+          <!-- Слот 2 — черга -->
+          <div class="slot-card" id="slot-card-2">
+            <input
+              type="radio"
+              name="slot"
+              id="slot-2"
+              value="slot-2"
+              aria-describedby="slot-2-meta">
+            <label for="slot-2" class="slot-card__label">
+              <span class="slot-card__info">
+                <span class="slot-card__title">Вечірній пілатес</span>
+                <span class="slot-card__meta" id="slot-2-meta">
+                  Пн 16 черв · 19:00–20:00 · Інструктор: Марина Коваль
+                </span>
+              </span>
+              <span class="slot-card__badge slot-card__badge--full">Черга</span>
+            </label>
+          </div>
+
+          <!-- Слот 3 — черга -->
+          <div class="slot-card" id="slot-card-3">
+            <input
+              type="radio"
+              name="slot"
+              id="slot-3"
+              value="slot-3"
+              aria-describedby="slot-3-meta">
+            <label for="slot-3" class="slot-card__label">
+              <span class="slot-card__info">
+                <span class="slot-card__title">HIIT тренування</span>
+                <span class="slot-card__meta" id="slot-3-meta">
+                  Вт 17 черв · 07:00–08:00 · Інструктор: Олександр Бойко
+                </span>
+              </span>
+              <span class="slot-card__badge slot-card__badge--full">Черга</span>
+            </label>
+          </div>
+
+        </fieldset>
+
+        <div class="step__actions step__actions--end">
+          <button type="button" class="btn btn--primary" id="btn-step1-next">
+            Далі →
+          </button>
+        </div>
+
+      </section>
+
+
+      <!-- ════════════════════════════════════
+           КРОК 2 — Контактні дані
+      ════════════════════════════════════ -->
+      <section
+        id="step-2"
+        class="step"
+        aria-labelledby="step-2-heading"
+        hidden>
+
+        <h1 id="step-2-heading" class="step__heading">Ваші контактні дані</h1>
+        <p id="step-2-subtitle" class="step__subtitle"></p>
+
+        <!-- Error Summary — з'являється після невдалого submit -->
+        <div
+          id="error-summary"
+          class="error-summary"
+          role="alert"
+          aria-labelledby="error-summary-title"
+          tabindex="-1"
+          hidden>
+          <h2 id="error-summary-title" class="error-summary__title">
+            Знайдено помилки:
+          </h2>
+          <ul id="error-summary-list" class="error-summary__list">
+            <!-- JS додає <li><a href="#field-id">...</a></li> -->
+          </ul>
+        </div>
+
+        <form id="contact-form" novalidate>
+
+          <!-- Поле: Повне ім'я -->
+          <div class="field" id="field-customer-name">
+            <label class="field__label" for="customer_name">
+              Повне ім'я
+              <span class="field__required" aria-label="обов'язкове поле">*</span>
+            </label>
+            <input
+              type="text"
+              id="customer_name"
+              name="customer_name"
+              class="field__input"
+              autocomplete="name"
+              aria-required="true"
+              aria-describedby="customer_name-help customer_name-error"
+              placeholder="Наприклад: Анна Коваль">
+            <p class="field__help" id="customer_name-help">
+              Від 2 до 100 символів
+            </p>
+            <p
+              class="field-error"
+              id="customer_name-error"
+              role="alert"
+              aria-live="polite"
+              hidden>
+            </p>
+          </div>
+
+          <!-- Поле: Email -->
+          <div class="field" id="field-customer-email">
+            <label class="field__label" for="customer_email">
+              Email
+              <span class="field__required" aria-label="обов'язкове поле">*</span>
+            </label>
+            <input
+              type="email"
+              id="customer_email"
+              name="customer_email"
+              class="field__input"
+              autocomplete="email"
+              aria-required="true"
+              aria-describedby="customer_email-help customer_email-error"
+              placeholder="name@example.com">
+            <p class="field__help" id="customer_email-help">
+              На цю адресу надійде підтвердження
+            </p>
+            <p
+              class="field-error"
+              id="customer_email-error"
+              role="alert"
+              aria-live="polite"
+              hidden>
+            </p>
+          </div>
+
+          <!-- Поле: Телефон -->
+          <div class="field" id="field-customer-phone">
+            <label class="field__label" for="customer_phone">
+              Телефон
+              <span class="field__required" aria-label="обов'язкове поле">*</span>
+            </label>
+            <input
+              type="tel"
+              id="customer_phone"
+              name="customer_phone"
+              class="field__input"
+              autocomplete="tel"
+              aria-required="true"
+              aria-describedby="customer_phone-help customer_phone-error"
+              placeholder="+380501234567">
+            <p class="field__help" id="customer_phone-help">
+              Формат: +380 і 9 цифр
+            </p>
+            <p
+              class="field-error"
+              id="customer_phone-error"
+              role="alert"
+              aria-live="polite"
+              hidden>
+            </p>
+          </div>
+
+          <!-- Поле згоди -->
+          <div class="field field--checkbox" id="field-consent">
+            <label class="field__checkbox-label" for="consent">
+              <input
+                type="checkbox"
+                id="consent"
+                name="consent"
+                class="field__checkbox"
+                aria-required="true"
+                aria-describedby="consent-error">
+              <span>
+                Я погоджуюся з
+                <a href="#" class="link" onclick="return false">політикою конфіденційності</a>
+                та обробкою моїх персональних даних
+              </span>
+            </label>
+            <p
+              class="field-error"
+              id="consent-error"
+              role="alert"
+              aria-live="polite"
+              hidden>
+            </p>
+          </div>
+
+        </form>
+
+        <div class="step__actions">
+          <button type="button" class="btn btn--ghost" id="btn-step2-back">
+            ← Назад
+          </button>
+          <button type="button" class="btn btn--primary" id="btn-step2-next">
+            Далі →
+          </button>
+        </div>
+
+      </section>
+
+
+      <!-- ════════════════════════════════════
+           КРОК 3 — Підтвердження
+      ════════════════════════════════════ -->
+      <section
+        id="step-3"
+        class="step"
+        aria-labelledby="step-3-heading"
+        hidden>
+
+        <h1 id="step-3-heading" class="step__heading">Підтвердження</h1>
+        <p class="step__subtitle">
+          Перевірте дані. Якщо все правильно — підтвердіть.
+        </p>
+
+        <!-- Блок з даними для перевірки -->
+        <div class="confirm-box" aria-label="Ваші дані для підтвердження">
+          <h2 class="confirm-box__heading">Деталі запису</h2>
+
+          <dl class="confirm-list">
+            <div class="confirm-list__row">
+              <dt class="confirm-list__label">Заняття</dt>
+              <dd class="confirm-list__value" id="confirm-slot"></dd>
+            </div>
+            <div class="confirm-list__row">
+              <dt class="confirm-list__label">Дата та час</dt>
+              <dd class="confirm-list__value" id="confirm-time"></dd>
+            </div>
+            <div class="confirm-list__row">
+              <dt class="confirm-list__label">Тип запису</dt>
+              <dd class="confirm-list__value" id="confirm-type"></dd>
+            </div>
+            <div class="confirm-list__row">
+              <dt class="confirm-list__label">Ваше ім'я</dt>
+              <dd class="confirm-list__value" id="confirm-name"></dd>
+            </div>
+            <div class="confirm-list__row">
+              <dt class="confirm-list__label">Email</dt>
+              <dd class="confirm-list__value" id="confirm-email"></dd>
+            </div>
+          </dl>
+
+          <button type="button" class="btn-link" id="btn-edit-data">
+            Змінити дані
+          </button>
+        </div>
+
+        <!-- Серверна помилка на кроці підтвердження -->
+        <div
+          id="confirm-server-error"
+          class="server-error"
+          role="alert"
+          hidden>
+        </div>
+
+        <!-- Для прямого бронювання -->
+        <p class="step__note" id="note-booking" hidden>
+          Після підтвердження ваше місце буде заброньоване. Підтвердження надійде на вашу пошту.
+        </p>
+        <!-- Для черги -->
+        <p class="step__note" id="note-waitlist" hidden>
+          Після підтвердження ви станете в список очікування. Якщо місце звільниться — ми повідомимо вас на пошту автоматично.
+        </p>
+
+        <div class="step__actions">
+          <button type="button" class="btn btn--ghost" id="btn-step3-back">
+            ← Назад
+          </button>
+          <button type="button" class="btn btn--primary" id="btn-submit">
+            Підтвердити
+          </button>
+        </div>
+
+      </section>
+
+
+      <!-- ════════════════════════════════════
+           ЕКРАН УСПІХУ
+      ════════════════════════════════════ -->
+      <section
+        id="success-screen"
+        class="success"
+        aria-labelledby="success-heading"
+        role="status"
+        aria-live="polite"
+        hidden>
+
+        <div class="success__icon" aria-hidden="true">✓</div>
+
+        <!-- Заголовок змінюється залежно від типу запису (JS) -->
+        <h1 id="success-heading" class="success__heading">Готово!</h1>
+
+        <!-- Текст для прямого бронювання (показується JS) -->
+        <div id="success-booked" hidden>
+          <p class="success__text">Ваше місце заброньовано. Підтвердження надіслано на:</p>
+          <p class="success__email" aria-label="Ваш email">
+            <strong id="success-email-booked"></strong>
+          </p>
+          <p class="success__note">
+            Якщо захочете скасувати — зробіть це в особистому кабінеті не пізніше ніж за 2 години до заняття.
+          </p>
+        </div>
+
+        <!-- Текст для черги (показується JS) -->
+        <div id="success-waitlist" hidden>
+          <p class="success__text">Ваш запит прийнято. Ваша позиція в черзі:</p>
+          <p class="success__position" aria-label="Перша позиція в черзі">№ 1</p>
+          <p class="success__text">
+            Щойно місце звільниться — ми надішлемо підтвердження на:<br>
+            <strong id="success-email-waitlist"></strong>
+          </p>
+          <p class="success__note">
+            Ви можете скасувати місце в черзі в особистому кабінеті.
+          </p>
+        </div>
+
+        <!-- Кнопка для повернення і нового бронювання -->
+        <div class="success__actions">
+          <a href="index.html" class="btn btn--primary">
+            Записатися ще раз
+          </a>
+        </div>
+
+      </section>
+
+    </div><!-- /.card -->
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

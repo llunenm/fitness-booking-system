@@ -1,0 +1,705 @@
+/* ══════════════════════════════════════════════
+   Змінні
+══════════════════════════════════════════════ */
+:root {
+  --color-primary:       #2d4a3e;
+  --color-primary-hover: #3d6b59;
+  --color-accent:        #c8a96e;
+  --color-accent-light:  #e8d5b0;
+  --color-bg:            #f5f0eb;
+  --color-surface:       #ffffff;
+  --color-border:        #d0c8bc;
+  --color-text:          #1a1a1a;
+  --color-muted:         #5a5a5a;
+  --color-error:         #c0392b;
+  --color-error-bg:      #fdf0ee;
+  --color-error-border:  #e74c3c;
+  --color-success:       #2d6a4f;
+  --color-success-bg:    #eaf5f0;
+  --color-focus:         #2d4a3e;
+
+  --radius:    12px;
+  --radius-sm: 6px;
+
+  --font-serif: 'DM Serif Display', Georgia, serif;
+  --font-sans:  'DM Sans', system-ui, sans-serif;
+}
+
+/* ══════════════════════════════════════════════
+   Підключення шрифтів
+══════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+
+/* ══════════════════════════════════════════════
+   Скидання і базові стилі
+══════════════════════════════════════════════ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  min-height: 100vh;
+  padding: 0 16px 80px;
+}
+
+/* Утиліта для screen reader */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* ══════════════════════════════════════════════
+   Шапка
+══════════════════════════════════════════════ */
+.site-header {
+  padding: 32px 0 24px;
+  text-align: center;
+}
+
+.site-header__logo {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  letter-spacing: 0.02em;
+}
+
+.site-header__tagline {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: var(--color-muted);
+}
+
+
+/* ══════════════════════════════════════════════
+   Головний контент та картка
+══════════════════════════════════════════════ */
+.main {
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  width: 100%;
+  max-width: 580px;
+  background: var(--color-surface);
+  border-radius: 20px;
+  padding: 40px 36px;
+  box-shadow: 0 4px 32px rgba(45, 74, 62, 0.09);
+}
+
+
+/* ══════════════════════════════════════════════
+   Прогрес-індикатор
+══════════════════════════════════════════════ */
+.progress {
+  margin-bottom: 36px;
+}
+
+.progress__list {
+  display: flex;
+  list-style: none;
+  counter-reset: none;
+  position: relative;
+}
+
+/* Лінія між кроками */
+.progress__list::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: calc(100% / 6);
+  right: calc(100% / 6);
+  height: 2px;
+  background: var(--color-border);
+  z-index: 0;
+}
+
+.progress__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.progress__circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--color-border);
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s, color 0.3s;
+}
+
+.progress__label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  text-align: center;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+
+/* Активний крок */
+.progress__item--active .progress__circle {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.progress__item--active .progress__label {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* Завершений крок */
+.progress__item--done .progress__circle {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.progress__item--done .progress__label {
+  color: var(--color-accent);
+}
+
+
+/* ══════════════════════════════════════════════
+   Кроки (секції)
+══════════════════════════════════════════════ */
+.step__heading {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  color: var(--color-primary);
+  margin-bottom: 6px;
+}
+
+.step__subtitle {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  line-height: 1.55;
+  margin-bottom: 24px;
+}
+
+.step__note {
+  font-size: 0.82rem;
+  color: var(--color-muted);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.step__actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  gap: 12px;
+}
+
+.step__actions--end {
+  justify-content: flex-end;
+}
+
+
+/* ══════════════════════════════════════════════
+   Список занять (слоти)
+══════════════════════════════════════════════ */
+.slot-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.slot-card {
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.slot-card:has(input:checked) {
+  border-color: var(--color-primary);
+  background: #f0f5f2;
+}
+
+.slot-card:has(input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Ховаємо radio візуально але лишаємо доступним */
+.slot-card input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slot-card__label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  cursor: pointer;
+}
+
+.slot-card__label:hover {
+  background: #f9f6f2;
+}
+
+.slot-card__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.slot-card__title {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.slot-card__meta {
+  font-size: 0.82rem;
+  color: var(--color-muted);
+}
+
+.slot-card__badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.slot-card__badge--available {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.slot-card__badge--full {
+  background: #fde8e6;
+  color: var(--color-error);
+}
+
+
+/* ══════════════════════════════════════════════
+   Поля форми
+══════════════════════════════════════════════ */
+.field {
+  margin-bottom: 20px;
+}
+
+.field__label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--color-text);
+}
+
+.field__required {
+  color: var(--color-error);
+  margin-left: 2px;
+  font-size: 0.8rem;
+}
+
+.field__input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  transition: border-color 0.2s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.field__input:focus {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 1px;
+  border-color: var(--color-primary);
+}
+
+.field__input--error {
+  border-color: var(--color-error-border);
+  background: var(--color-error-bg);
+}
+
+.field__help {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+  margin-top: 4px;
+}
+
+/* Checkbox поле */
+.field--checkbox {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field__checkbox {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.field__checkbox:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.field__checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.link {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.link:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+
+/* ══════════════════════════════════════════════
+   Помилки
+══════════════════════════════════════════════ */
+
+/* Inline помилка під полем */
+.field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  font-size: 0.82rem;
+  color: var(--color-error);
+  font-weight: 500;
+  margin-top: 5px;
+}
+
+.field-error::before {
+  content: '⚠';
+  flex-shrink: 0;
+  font-style: normal;
+}
+
+/* Коли hidden — повністю прибираємо */
+.field-error[hidden] {
+  display: none;
+}
+
+/* Error Summary */
+.error-summary {
+  background: var(--color-error-bg);
+  border: 2px solid var(--color-error-border);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+
+.error-summary[hidden] {
+  display: none;
+}
+
+.error-summary__title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-error);
+  margin-bottom: 8px;
+}
+
+.error-summary__list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.error-summary__list a {
+  font-size: 0.85rem;
+  color: var(--color-error);
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.error-summary__list a:focus-visible {
+  outline: 3px solid var(--color-error);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Серверна помилка */
+.server-error {
+  background: var(--color-error-bg);
+  border: 2px solid var(--color-error-border);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  font-size: 0.88rem;
+  color: var(--color-error);
+  font-weight: 500;
+}
+
+.server-error[hidden] {
+  display: none;
+}
+
+
+/* ══════════════════════════════════════════════
+   Блок підтвердження (крок 3)
+══════════════════════════════════════════════ */
+.confirm-box {
+  background: #f9f6f2;
+  border: 2px solid var(--color-accent-light);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.confirm-box__heading {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--color-primary);
+  margin-bottom: 16px;
+}
+
+.confirm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.confirm-list__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.9rem;
+}
+
+.confirm-list__row:last-of-type {
+  border-bottom: none;
+}
+
+.confirm-list__label {
+  color: var(--color-muted);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.confirm-list__value {
+  font-weight: 600;
+  color: var(--color-text);
+  text-align: right;
+}
+
+.btn-link {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--color-primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
+
+.btn-link:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+
+/* ══════════════════════════════════════════════
+   Кнопки
+══════════════════════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 24px;
+
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  cursor: pointer;
+  border: none;
+
+  transition: background 0.2s, border-color 0.2s;
+
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: var(--color-primary-hover);
+}
+
+.btn--primary:disabled {
+  background: var(--color-border);
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-border);
+}
+
+.btn--ghost:hover {
+  border-color: var(--color-primary);
+  background: var(--color-bg);
+}
+
+
+/* ══════════════════════════════════════════════
+   Екран успіху
+══════════════════════════════════════════════ */
+.success {
+  text-align: center;
+  padding: 20px 0 0;
+}
+
+.success[hidden] {
+  display: none;
+}
+
+.success__icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  font-size: 2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+}
+
+.success__heading {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: var(--color-primary);
+  margin-bottom: 12px;
+}
+
+.success__position {
+  display: inline-block;
+  background: var(--color-accent-light);
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 1.2rem;
+  padding: 8px 28px;
+  border-radius: 30px;
+  margin: 12px 0 16px;
+}
+
+.success__text {
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+
+.success__note {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  margin-top: 16px;
+}
+
+.success__actions {
+  margin-top: 24px;
+}
+
+
+/* ══════════════════════════════════════════════
+   Адаптивність
+══════════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .card {
+    padding: 28px 20px;
+  }
+
+  .step__heading {
+    font-size: 1.4rem;
+  }
+
+  .slot-card__label {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .confirm-list__row {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .confirm-list__value {
+    text-align: left;
+  }
+}
